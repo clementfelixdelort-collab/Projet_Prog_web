@@ -7,5 +7,27 @@
 header{
     background-color : black;
     text-align: center;
-    color : red;
+    color : rgb(114, 12, 119);
+}
+
+body{
+    background-color : rgb(48, 43, 43);
+    color : rgb(255, 255, 255, 0.781);
+    text-align : center;
+}
+
+#dernièrement{
+    display : flex;
+    flex-direction : column;
+    text-align : left;
+}
+
+#liste{
+    display : flex;
+    flex-direction : column;
+    text-align: center;
+}
+
+ul{
+    list-style : none;
 }
