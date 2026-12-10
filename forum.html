@@ -11,7 +11,10 @@
         </header>
         <section>
             <nav id="choix">
-                <a>choisir le forum</a>
+                <from action="traitement.js" method="post">
+                    <label for="forum">choix du forum : </label>
+                    <input type="text" name="choix_forum" id="choix" plaxeholder="mot clé"/>
+                </from>
             </nav>
             <div id="dernièrement">
                 <p>dernier forum visité</p>
@@ -20,6 +23,9 @@
                     <li>forum 2</li>
                     <li>forum 3</li>
                 </ul>
+            <div id="création">
+                <p>Créer un nouveau forum</p>
+            </div>
             <div id="liste">
                 <p>paragraphe forum 1</p>
                 <p>paragraphe forum 2</p>
@@ -31,3 +37,4 @@
         </footer>
     </body>
 </html>
+
