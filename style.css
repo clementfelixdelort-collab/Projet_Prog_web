@@ -13,24 +13,37 @@ header{
 }
 
 footer{
+    background-color: rgb(45, 45, 45);
     color:white;
     height: 50px;
-    text-align: center;
+    width: 100%;
     bottom: 0;
+    text-align: center;
+    position: fixed;
 }
 
 header{
-    color: white;
     text-align: center;
 }
 
+nav{
+    
+    height:50px;
+    margin:auto;
+    text-align:center;
+    font-weight:bold;
+    margin-top:20px;
+}
+
 nav a{
-    color: rgb(255, 255, 255);
-    font-weight: bold;
+    display:inline-block;
+    width:22%;
+    line-height:50px;
+    color:white;
     text-decoration: none;
 }
 
-header nav a:hover{
+nav a:hover{
     color: rgb(84, 233, 39);
     background-color: rgb(60, 60, 60);
 }
@@ -40,6 +53,6 @@ section div{
     vertical-align: top;
 }
 
-span{
-    color: rgb(85, 235, 40);
+p{
+    width: 100%;
 }
