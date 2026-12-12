@@ -2,17 +2,22 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8"/>
-        <title>Titre de mon site</title>
+        <title>Forum</title>
         <link rel="stylesheet" href="style.css"/>
     </head>
     <body>
         <header>
             <h1>BIENVENUE SUR NOTRE SITE !</h1>
             <nav>
-                <a href="connexion.html" id="connexion">Connexion</a>
+                <a href="{% url 'connexion' %}">CONNEXION</a>
+            </nav>
+            <nav>
+                <a href="{% url 'inscription' %}">INSCRIPTION</a>
             </nav>
         </header>
         <section>
+            
+
             
         </section>
         <footer>

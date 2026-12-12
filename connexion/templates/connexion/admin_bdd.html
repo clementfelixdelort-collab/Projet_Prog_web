@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Administration - Utilisateurs</title>
+</head>
+
+<body>
+
+    <h1>Liste des utilisateurs inscrits</h1>
+
+    <div class="container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom d'utilisateur</th>
+                    <th>Email</th>
+                    <th>Mot de passe</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for utilisateur in utilisateurs %}
+                <tr>
+                    <td>{{ utilisateur.username }}</td>
+                    <td>{{ utilisateur.email }}</td>
+                    <td>Mot de passe enregistré (masqué)</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Aucun utilisateur inscrit.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>
