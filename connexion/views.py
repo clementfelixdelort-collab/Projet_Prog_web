@@ -8,6 +8,7 @@ from django.apps import apps
 
 def accueil(request):
     return render(request, "connexion/index.html")
+
 def connexion(request):
     if request.method == "POST":
         username = request.POST.get("username")
