@@ -8,11 +8,11 @@
     <body>
         <header>
             <h1>BIENVENUE SUR NOTRE SITE !</h1>
+
             <nav id="menu">
                 <a href="index.html">ACCUEIL</a>
                 <a href="">POSTE</a>
                 <a href="forum.html">LISTES DES FORUMS ACTIFS</a>
-                <a href="connexion.html" id="connexion">CONNEXION</a>
             </nav>
         </header>
         <section>
@@ -26,7 +26,13 @@
             <div>
                 <h2>Connexion</h2>
             </div>
-        </section>
+            <nav>
+                <a href="{% url 'connexion' %}">CONNEXION</a>
+            </nav>
+            <nav>
+                <a href="{% url 'inscription' %}">INSCRIPTION</a>
+            </nav>
+        <section>
         <footer>
             <p>Créé par Sylvain Bissler, Clément Felix-Delort et Elisa Sadouki-Frécon</p>
         </footer>
