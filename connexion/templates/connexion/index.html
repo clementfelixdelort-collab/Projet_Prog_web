@@ -9,7 +9,10 @@
         <header>
             <h1>BIENVENUE SUR NOTRE SITE !</h1>
             <nav>
-                <a href="connexion.html" id="connexion">CONNEXION</a>
+                <a href="{% url 'connexion' %}">CONNEXION</a>
+            </nav>
+            <nav>
+                <a href="{% url 'inscription' %}">INSCRIPTION</a>
             </nav>
         </header>
         <section>
