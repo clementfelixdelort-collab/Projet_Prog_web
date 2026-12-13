@@ -1,11 +1,17 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Inscription</title>
+    <link rel="stylesheet" href="../../static/forum/style.css"/>
 </head>
 <body>
-    <form method="POST" action="{% url 'inscription' %}">
+    <header>
+        <h1>Page d'inscription</h1>
+        <a class="lienIndex" href="{% url 'acueil' %}" >   Acueil</a>
+    </header>
+    <form class="formulaire" method="POST" action="{% url 'inscription' %}">
         {% csrf_token %}
         <div class="form-group">
             <label for="username">Nom d'utilisateur</label>
@@ -48,7 +54,11 @@
                 required
             >
         </div>
-
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
         <button type="submit">S'inscrire</button>
     </form>
 </body>
