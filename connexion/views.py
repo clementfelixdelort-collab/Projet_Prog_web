@@ -12,9 +12,6 @@ def post(request):
     return render(request, "connexion/post.html")
 
 def connexion(request):
-    return render(request, "connexion/connexion.html")
-
-def connexion(request):
     if request.method == "POST":
         username = request.POST.get("username")
         password = request.POST.get("password")

@@ -1,57 +1,42 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Connexion</title>
-    <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
-</head>
-
-<body>
-    <header>
-        <h1>Bienvenue sur la page de connexion</h1>
-        <nav id="menu">
+    <head>
+        <meta charset="UTF-8">
+        <title>Connexion</title>
+        <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
+    </head>
+    <body>
+        <header>
+            <h1>NOM DU SITE</h1>
+            <nav id="menu">
                 <a href="{% url 'accueil' %}"><span>ACCUEIL</span></a>
                 <a href="">ACTUALITÉS</a>
                 <a href="{% url 'post' %}">POSTS</a>
-        </nav>
-    </header>
-<div id="connexion">
-    <p class="subtitle">Connectez-vous à votre compte</p>
-    {% if messages %}
-        {% for message in messages %}
-            <p class="error">{{ message }}</p>
-        {% endfor %}
-    {% endif %}
-    <form method="POST" action="{% url 'connexion' %}">
-        {% csrf_token %}
-        <div class="form-group">
-            <label for="username">Nom d'utilisateur</label>
-            <input
-                type="text"
-                id="username"
-                name="username"
-                placeholder="Votre identifiant"
-                required
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="password">Mot de passe</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Votre mot de passe"
-                required
-            >
-        </div>
-
-        <button type="submit">Se connecter</button>
-    </form>
-    <a href="{% url 'inscription' %}">Pas encore de compte? Inscriver vous maintenant</a>
-
-</div>
-
-</body>
+            </nav>
+        </header>
+        <section>
+            <div id="connexion" class="form">
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="error">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+                <form method="POST" action="{% url 'connexion' %}">
+                    <h2>Connexion</h2>
+                    {% csrf_token %}
+                    <p class="form-group">
+                        <label for="username">Nom d'utilisateur</label>
+                        <input type="text" id="username" name="username" placeholder="Votre identifiant" required>
+                    </p>
+                    <p class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" name="password" placeholder="Votre mot de passe" required>
+                    </p>
+                    <button type="submit">Se connecter</button>
+                    <a href="{% url 'inscription' %}">Pas encore de compte? Inscriver vous maintenant</a>
+                </form>
+            </div>
+        </section>
+    </body>
 </html>

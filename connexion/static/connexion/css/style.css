@@ -59,6 +59,36 @@ span{
     color: rgb(85, 235, 40);
 }
 
+.form{
+    margin-top: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+form{
+    padding: 20px;
+    border: 1px solid white;
+    border-radius: 15px;
+}
+
+form h2{
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+form a{
+    color:white;
+    text-decoration: none;
+}
+
+form a:hover{
+    color: rgb(85, 235, 40);
+}
+
+
+
 header .lienIndex{
     text-align: left;
     color: green;

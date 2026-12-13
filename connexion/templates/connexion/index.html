@@ -22,7 +22,7 @@
             </nav>
         </header>
         <section>
-            <a href="{% url 'forum' %}">visiter le forum</a>
+            <a href="{% url 'post' %}">visiter le forum</a>
         </section>
         {% if user.is_authenticated %}
             <form method="POST" action="{% url 'deconnexion' %}">
