@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <title>Forum</title>
+        <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
+    </head>
+    <body>
+        <header>
+            <h1>WELCOME TO OUR WEBSITE!</h1>
+
+            <form class="parentLangue" method="POST" action="{% url 'accueil' %}">
+                {% csrf_token %}
+                <label for="langue">Select a language:</label>
+                <select name="langue" id="langue">
+                    <option value="">-- Choose --</option>
+                    <option value="fr" {% if langue == "fr" %}selected{% endif %}>French</option>
+                    <option value="en" {% if langue == "en" %}selected{% endif %}>English</option>
+                    <option value="de" {% if langue == "de" %}selected{% endif %}>German</option>
+                </select>
+                <button type="submit">Confirm</button>
+            </form>
+
+            <button class="theme" onclick="changerTheme()">
+                Change theme
+            </button>
+
+            <a class="linkLogo" href="{% url 'accueil' %}">
+                <img class="logo" height="100%" width="100px"
+                     src="{% static 'connexion/image/logo.png' %}"
+                     alt="Logo">
+            </a>
+
+            <nav id="menu">
+                <a href="">NEWS</a>
+                <a href="{% url 'post' %}">POSTS</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'deconnexion' %}">LOG OUT</a>
+                {% else %}
+                    <a href="{% url 'connexion' %}">LOG IN</a>
+                    <a href="{% url 'inscription' %}">SIGN UP</a>
+                {% endif %}
+            </nav>
+
+            <script src="{% static 'connexion/js/test.js' %}"></script>
+        </header>
+
+        <section>
+            <a href="{% url 'post' %}">Visit the forum</a>
+        </section>
+
+        <footer>
+            {% if user.is_authenticated %}
+                <p class="logged">Logged in as {{ user.username }}</p>
+            {% else %}
+                <p class="logged">You are not logged in.</p>
+            {% endif %}
+
+            <p class="credit">
+                Created by Sylvain Bissler, Clément Felix-Delort and Elisa Sadouki-Frécon
+            </p>
+        </footer>
+    </body>
+</html>

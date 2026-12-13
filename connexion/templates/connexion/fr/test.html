@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test</title>
+</head>
+<body>
+    <form class="parentLangue" method="POST" action="{% url 'accueil' %}">
+        {% csrf_token %}
+        <label for="langue">Langue :</label>
+        <select name="langue" id="langue">
+            <option value="fr" {% if langue == "fr" %}selected{% endif %}>Français</option>
+            <option value="en" {% if langue == "en" %}selected{% endif %}>English</option>
+            <option value="de" {% if langue == "de" %}selected{% endif %}>Deutsch</option>
+        </select>
+        <button type="submit">Valider</button>
+    </form>
+    <p>test</p>
+</body>
+</html>

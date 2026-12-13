@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+</head>
+<body>
+    <form class="parentLangue" method="POST" action="{% url 'accueil' %}">
+        {% csrf_token %}
+        <label for="langue">Language:</label>
+        <select name="langue" id="langue">
+            <option value="fr" {% if langue == "fr" %}selected{% endif %}>French</option>
+            <option value="en" {% if langue == "en" %}selected{% endif %}>English</option>
+            <option value="de" {% if langue == "de" %}selected{% endif %}>German</option>
+        </select>
+        <button type="submit">Apply</button>
+    </form>
+    <h1>Profile</h1>
+    <p>The profile page has not been implemented yet.</p>
+    <a href="{% url 'accueil' %}">Home</a>
+</body>
+</html>
