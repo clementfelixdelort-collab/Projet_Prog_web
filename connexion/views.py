@@ -88,3 +88,6 @@ def profile(request):
     else:
         form = ProfileForm(instance=compte)
     return render(request, 'connexion/profile.html', {'compte':compte, 'form':form, 'created':created})
+
+def modifier_compte(request):
+    pass

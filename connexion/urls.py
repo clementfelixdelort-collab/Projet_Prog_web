@@ -9,4 +9,5 @@ urlpatterns = [
     path('deconnexion/', views.deconnexion, name='deconnexion'),
     path('admin_bdd/', views.admin_bdd, name='admin_bdd'),
     path('profile/', views.profile, name='profile'),
+    path('modifier_compte/', views.modifier_compte, name='modifier_compte'),
 ]
