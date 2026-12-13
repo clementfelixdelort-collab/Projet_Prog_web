@@ -89,5 +89,17 @@ def profile(request):
         form = ProfileForm(instance=compte)
     return render(request, 'connexion/profile.html', {'compte':compte, 'form':form, 'created':created})
 
+@login_required(login_url='connexion')
 def modifier_compte(request):
-    pass
+
+    if request.method == 'POST':
+        form = ProfileForm(request.POST, instance=request.user)
+
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+
+    else:
+        form = ProfileForm(instance=request.user)
+
+    return render(request, 'connexion/modifier_compte.html', {'form': form})

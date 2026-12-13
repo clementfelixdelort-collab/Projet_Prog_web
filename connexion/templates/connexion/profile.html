@@ -1,5 +1,5 @@
  {% load static %}
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -98,10 +98,10 @@
             <div class="col-md-7">
                 <div class="card p-3 py-4">
                     <div class="text-center">           
-                    <img src="{% static 'img/img-01.jpeg' %}" width="100" class="rounded-circle" alt="Photo de profile par defaut">  
+                    <img src="{% static 'img/im-1.jpeg' %}" width="100" class="rounded-circle" alt="Photo de profile par defaut">  
                     </div>
                     <div class="text-center mt-3">
-                        <a href="{% url 'index' %}">
+                        <a href="{% url 'accueil' %}">
                         <span class="bg-secondary p-1 px-4 rounded text-white">Dev</span>
                       </a>
                         <h5 class="mt-2 mb-0">Profil de {{request.user.username}}</h5>
@@ -109,7 +109,7 @@
                             <p class="fonts">{{compte.desc}}</p>
                         </div>
                         <div class="buttons">
-                            <a href="{url 'modifier_compte'}">
+                            <a href="{% url 'modifier_compte' %}">
                                 <button class="btn btn-outline-primary px-4">Modifier</button>
                             </a>
                         </div> 
