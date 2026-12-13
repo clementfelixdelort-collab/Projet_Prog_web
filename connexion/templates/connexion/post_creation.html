@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8"/>
+        <title>Forum</title>
+        <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
+    </head>
+    <body>
+        <header>
+            <h1>NOM DU SITE</h1>
+            <nav id="menu">
+                <a href="index.html">ACCUEIL</a>
+                <a href="">ACTUALITÉS</a>
+                <a href="forum.html">POSTS ACTIFS</a>
+                <a href="connexion.html" id="connexion">CONNEXION</a>
+            </nav>
+        </header>
+        <section>
+            <div id="forum_creation">
+                <form>
+                    <h2>Création d'un post</h2>
+                    <p>
+                        <input type="text" name="titre_post" id="titre" placeholder="Titre" required/>
+                    </p>
+                    <p>
+                        <textarea name="message_post" id="message" rows="10" cols="65" placeholder="Écrire un message" required></textarea>
+                    </p>
+                    <p>
+                        <label for="images">Ajouter une image : </label>
+                        <input type="file" accept="image/png, image/jpeg"/>
+                        <br/>
+                        <input type="submit" value="Poster" name="envoi"/>
+                        <input type="reset" value="réinitialiser le post"/>
+                    </p>
+                </form>
+            </div>
+        </section>
+        <footer>
+            <p>Crée par Sylvain Bissler, Clément Felix-Delort et Elisa Sadouki-Frécon</p>
+        </footer>
+    </body>
+</html>

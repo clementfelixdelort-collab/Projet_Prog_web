@@ -14,6 +14,8 @@ def accueil(request):
 def post(request):
     return render(request, "connexion/post.html")
 
+def post_creation(request):
+    return render(request, "connexion/post_creation.html")
 
 def inscription(request):
     if request.method == "POST":
