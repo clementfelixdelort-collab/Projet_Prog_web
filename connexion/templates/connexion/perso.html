@@ -21,7 +21,7 @@
                             <p>{{user.desc}}</p>
                         </div>
                         <div class="buttons">
-                            <a href="connexion.html">
+                            <a href="modif_profil.html">
                                 <button>Modifier</button>
                             </a>
                         </div> 
@@ -32,15 +32,11 @@
         <form method="post" enctype="multipart/form-data">
             {% csrf_token %}
             {{form.as_p}}
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <button type="submit">Enregistrer</button>
         </form>
         </center>
         </div>
     </div>  
     {% endif %}  
 </body>
-</html>
-
-        </section>
-    </body>
 </html>
