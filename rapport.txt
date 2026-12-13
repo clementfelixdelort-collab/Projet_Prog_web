@@ -1,0 +1,17 @@
+Fonctionnalité:
+	conexion/inscription
+		Clement
+		mélange entre 1 base de donnée(dans model.py) et les fonctions d'authentification de django
+		probleme avec le fait de garder un état connecter (resolut grace aux fonctions de django)
+	multilingue
+		Clement
+		menu déroulant qui stock le choix en variable et qui amene dans le bon dossier en consequence
+		garder la variable
+	jour nuit
+		Clement
+		fonction js qui donne une class à certains attribut (body,header,footer...) class dont on gère les propriété dans le css
+	visualitation de la base de donnée par les admin
+		Clement
+		lien fonctionement seulement si l'user est connecter et est un admin, va checher les informations dans la base de donnée
+		probleme: verifier que l'user est bien un admin, car ces informations ne doivent pas être accessible à tous
+		
