@@ -3,7 +3,7 @@ Intruduction:
 	Developper par FELIX-DELORT Clément, BISSLER sylvain et Elisa SADOUKI-FRECON
 	Titre : forum groupe CSE
 	lien github : https://github.com/clementfelixdelort-collab/Projet_Prog_web
-	lien du site : 
+	lien du site : http://sylvainb-progweb.alwaysdata.net
 	objectif : 
 		que tout le monde puisse creer un compte
 		que les utilisateur puisse discuter de sujet de leurs choix (dans la légalité bien sûr)
