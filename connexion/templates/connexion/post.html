@@ -20,7 +20,33 @@
                 {% endif %}
             </nav>
         </header>
-        <section></section>
-        <footer></footer>
+        <section>
+            <a href="{% url 'post_creation' %}">
+                <button>+</button>
+            </a>
+            <div id="post_container">
+                    {% for post in posts %}
+                    <div class="post">
+                        <h2>
+                            <a href="{% url 'post_content' post.id %}">
+                                {{ post.title }}
+                            </a>
+                        </h2>
+                        <p>
+                            Créateur : {{ post.user.pseudo }}
+                        </p>
+                        <p>
+                            {{ post.content|truncatewords:15 }}
+                        </p>
+                        {% if post.image %}
+                        <img src="{{ post.image.url }}" alt="Image du post" width="300">
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <p>Aucun post n'a été publié pour le moment.</p>
+                    {% endfor %}
+            </div>
+        </section>
+        <footer>Crée par Sylvain Bissler, Clément Felix-Delort et Elisa Sadouki-Frécon</footer>
     </body>
 </html>

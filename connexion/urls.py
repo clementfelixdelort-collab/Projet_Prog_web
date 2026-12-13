@@ -3,7 +3,9 @@ from . import views
 
 urlpatterns = [
     path('', views.accueil, name='accueil'),
+    path('post_creation/', views.post_creation, name='post_creation'),
     path('post/', views.post, name='post'),
+    path('post_content/<uuid:post_id>', views.post_content, name='post_content'),
     path('connexion/', views.connexion, name='connexion'),
     path('inscription/', views.inscription, name='inscription'),
     path('deconnexion/', views.deconnexion, name='deconnexion'),

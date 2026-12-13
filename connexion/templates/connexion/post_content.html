@@ -1,0 +1,85 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8"/>
+        <title>Forum</title>
+        <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
+    </head>
+    <body>
+        <header>
+            <h1>BIENVENUE SUR NOTRE SITE !</h1>
+            <nav id="menu">
+                <a href="{% url 'accueil' %}"><span>ACCUEIL</span></a>
+                <a href="">ACTUALITÉS</a>
+                <a href="{% url 'post' %}">POSTS</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'deconnexion' %}">DÉCONNEXION</a>
+                {% else %}
+                <a href="{% url 'connexion' %}" id="connexion">CONNEXION</a>
+                {% endif %}
+            </nav>
+        </header>
+        <section>
+            <div>
+                <h2>{{ post.title }}</h2>
+
+                <p>Publié par : {{ post.user.pseudo }}</p>
+
+                <p>{{ post.publication_date }}</p>
+
+                <div>
+                    {{ post.content|linebreaks }}
+                </div>
+
+                {% if post.image %}
+                    <img src="{{ post.image.url }}"
+                         alt="Image du post"
+                         width="500">
+                {% endif %}
+
+                <a href="{% url 'post' %}">
+                    Retour aux posts
+                </a>
+            </div>
+            <div>
+                <h2>Commentaires</h2>
+
+                {% for commentaire in commentaires %}
+                    <div>
+                        <p><strong>{{ commentaire.user.pseudo }}</strong></p>
+                        <p>{{ commentaire.content }}</p>
+                    </div>
+                {% empty %}
+                    <p>Aucun commentaire pour le moment.</p>
+                {% endfor %}
+            </div>
+            <div>
+                {% if user.is_authenticated %}
+                <h3>Ajouter un commentaire</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <textarea
+                        name="commentaire"
+                        rows="4"
+                        cols="50"
+                        placeholder="Écrire un commentaire..."
+                        required
+                    ></textarea>
+
+                    <br>
+
+                    <button type="submit">Publier le commentaire</button>
+                </form>
+                {% else %}
+                <p>Connectez-vous pour pouvoir commenter.</p>
+                {% endif %}
+            </div>
+        </section>
+        <footer>
+            <p>Crée par Sylvain Bissler, Clément Felix-Delort et Elisa Sadouki-Frécon</p>
+        </footer>
+    </body>
+</html>
