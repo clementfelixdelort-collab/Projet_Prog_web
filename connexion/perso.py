@@ -4,7 +4,7 @@ from .models import User
 class UserForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ['phot', 'desc']
+        fields = ['photo', 'desc']
         widgets = {
             'desc': forms.Textarea(
                 attrs={

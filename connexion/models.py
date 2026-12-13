@@ -13,7 +13,7 @@ class Login(AbstractUser):
 class User(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='compte')
-    phot = models.ImageField(upload_to='media', null=True, blank=True)
+    photo = models.ImageField(upload_to='media', null=True, blank=True)
     desc = models.TextField()
 
     def __str__(self):

@@ -10,7 +10,37 @@
             <h1>Personnalise ton profil !</h1>
         </header>
         <section>
-            
+            {%if user.desc %}
+            <div class="text-center">           
+                <img src="{% static 'img/img-01.jpeg' %}" width="100" class="rounded-circle" alt="Photo de profile par défaut">  
+            </div>
+            <div>
+                <a href="{%url 'index.html' %}">Acceuil</a>
+                    <h2>Profil de {{request.user.username}}</h2>
+                        <div>
+                            <p>{{user.desc}}</p>
+                        </div>
+                        <div class="buttons">
+                            <a href="connexion.html">
+                                <button>Modifier</button>
+                            </a>
+                        </div> 
+                    </div>      
+            {% else %}
+        <center style="margin: 10%; background-color: azure;">
+        <h1><b>Veuillez configurer votre profil.</b></h1><br>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </form>
+        </center>
+        </div>
+    </div>  
+    {% endif %}  
+</body>
+</html>
+
         </section>
     </body>
 </html>
