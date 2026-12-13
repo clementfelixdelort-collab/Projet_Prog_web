@@ -27,7 +27,11 @@
             <div id="post_container">
                     {% for post in posts %}
                     <div class="post">
-                        <h2>{{ post.title }}</h2>
+                        <h2>
+                            <a href="{% url 'post_content' post.id %}">
+                                {{ post.title }}
+                            </a>
+                        </h2>
                         <p>
                             Créé par : {{ post.user.pseudo }}
                         </p>

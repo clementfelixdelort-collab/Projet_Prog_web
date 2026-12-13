@@ -1,5 +1,4 @@
-from django.shortcuts import render
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -15,7 +14,6 @@ def accueil(request):
 def post(request):
     posts = Post.objects.select_related('user').order_by('-publication_date')
     return render(request, "connexion/post.html", {'posts': posts})
-
 
 
 def inscription(request):
@@ -92,6 +90,12 @@ def post_creation(request):
         return redirect("post")
 
     return render(request, "connexion/post_creation.html")
+
+
+def post_content(request, post_id):
+    post = get_object_or_404(Post, id=post_id)
+
+    return render(request, 'connexion/post_content.html', {'post': post})
 
 
 def admin_bdd(request):
