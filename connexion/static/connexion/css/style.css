@@ -9,6 +9,11 @@ body{
     color: white;
 }
 
+header{
+    background-color: rgb(45, 45, 45);
+    text-align: center;
+}
+
 footer{
     background-color: rgb(45, 45, 45);
     color:white;
@@ -19,15 +24,7 @@ footer{
     position: fixed;
 }
 
-header{
-    background-color: rgb(45, 45, 45);
-}
-header h1{
-    text-align: center;
-}
-
-menu{
-    
+#menu{
     height:50px;
     margin:auto;
     text-align:center;
@@ -44,7 +41,7 @@ menu{
 }
 
 #menu a:hover{
-    color: rgb(84, 233, 39);
+    color: rgb(85, 235, 40);
     background-color: rgb(60, 60, 60);
 }
 
@@ -58,7 +55,7 @@ p{
 }
 
 span{
-    color: rgb(84, 233, 39);
+    color: rgb(85, 235, 40);
 
 }
 #connexion{
