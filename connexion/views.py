@@ -70,3 +70,20 @@ def forum(request):
 def deconnexion(request):
     logout(request)
     return redirect("connexion")
+
+
+from .models import User
+from .perso import UserForm
+from django.contrib.auth.decorators import login_required
+
+@login_required(connexion_url = 'connexion')
+def profil(request):
+    compte, created = User.objects.get_or_create(user = request.user)
+    if request.method == 'POST':
+        form = UserForm(request.POST, request.FILES, instance=compte)
+        if form.is_valid():
+            form.save()
+            return redirect('profil')
+        else:
+            form = UserForm(instance=compte)
+    return render(request, 'perso.htlm', {'compte':compte, {'form'}:form, 'created':created})
