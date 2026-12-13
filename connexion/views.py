@@ -3,7 +3,6 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
-<<<<<<< HEAD
 from django.contrib.auth.decorators import user_passes_test
 
 
@@ -24,11 +23,9 @@ def render_localized(request, page, context=None):
     context["langue"] = get_language(request)
     return render(request, get_template(request, page), context)
 
-=======
 from django.contrib.auth.models import User as DjangoUser
 from django.utils import timezone
 from .models import User, Post, Commentary
->>>>>>> post
 
 def accueil(request):
     if request.method == "POST":
@@ -39,7 +36,6 @@ def accueil(request):
     return render_localized(request, "index")
 
 
-<<<<<<< HEAD
 def post(request):
     return render_localized(request, "post")
 
@@ -68,19 +64,16 @@ def connexion(request):
                 "de": "Falscher Benutzername oder falsches Passwort.",
             }[get_language(request)])
     return render_localized(request, "connexion")
-=======
 
 def post(request):
     posts = Post.objects.select_related('user').order_by('-publication_date')
     return render(request, "connexion/post.html", {'posts': posts})
->>>>>>> post
 
 
 def inscription(request):
     if request.method == "POST":
         pseudo = request.POST.get("username")
         email = request.POST.get("email")
-<<<<<<< HEAD
         ConfirmPassword = request.POST.get("ConfirmPassword")
         User = get_user_model()
         existeuser = User.objects.filter(username=username).exists()
@@ -117,7 +110,6 @@ def inscription(request):
             }[langue])
             return redirect("accueil")
     return render_localized(request, "inscription")
-=======
         password = request.POST.get("password")
 
         compte = DjangoUser.objects.create_user(
@@ -166,13 +158,11 @@ def connexion(request):
 def deconnexion(request):
     logout(request)
     return redirect("accueil")
->>>>>>> post
     
 @login_required(login_url='/connexion/')
 def forum(request):
     return render_localized(request, "forum")
 
-<<<<<<< HEAD
 
 def deconnexion(request):
     logout(request)
@@ -182,7 +172,6 @@ def est_admin(user):
     return user.is_authenticated and user.is_staff
 
 @user_passes_test(est_admin)
-=======
 @login_required(login_url='connexion')
 def post_creation(request):
     if request.method == "POST":
@@ -235,7 +224,6 @@ def post_content(request, post_id):
     return render(request, 'connexion/post_content.html', {'post': post, 'commentaires': commentaires})
 
 
->>>>>>> post
 def admin_bdd(request):
     User = get_user_model()
     utilisateurs = User.objects.all()
@@ -246,7 +234,6 @@ def admin_bdd(request):
         'nombre_utilisateurs': nombre_utilisateurs,
         'request': request,
     })
-<<<<<<< HEAD
 
 @user_passes_test(est_admin)
 def deleteUser(request,id):
@@ -255,6 +242,7 @@ def deleteUser(request,id):
 
         if utilisateur != request.user:
             utilisateur.delete()
+
 
     return redirect('admin_bdd')
 
@@ -276,5 +264,41 @@ def mon_formulaire(request):
     return render(request, 'mon_formulaire.html', {
         'choix': choix
     })
-=======
->>>>>>> post
+
+def deconnexion(request):
+    logout(request)
+    return redirect("connexion")
+
+
+from .models import Profile
+from .models import ProfileForm
+from django.contrib.auth.decorators import login_required
+
+
+@login_required(login_url = 'connexion')
+def profile(request):
+    compte, created = Profile.objects.get_or_create(user=request.user)
+    if request.method == 'POST':
+        form = ProfileForm(request.POST, request.FILES, instance=compte)
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+    else:
+        form = ProfileForm(instance=compte)
+    return render(request, 'connexion/profile.html', {'compte':compte, 'form':form, 'created':created})
+
+@login_required(login_url='connexion')
+def modifier_compte(request):
+
+    if request.method == 'POST':
+        form = ProfileForm(request.POST, instance=request.user)
+
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+
+    else:
+        form = ProfileForm(instance=request.user)
+
+    return render(request, 'connexion/modifier_compte.html', {'form': form})
+

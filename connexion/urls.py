@@ -12,4 +12,6 @@ urlpatterns = [
     path('admin_bdd/', views.admin_bdd, name='admin_bdd'),
     path('deleteUser/<int:id>/',views.deleteUser,name='deleteUser'),
     path('profil/',views.profil,name='profil')
+    path('profile/', views.profile, name='profile'),
+    path('modifier_compte/', views.modifier_compte, name='modifier_compte'),
 ]
