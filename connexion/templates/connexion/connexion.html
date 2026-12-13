@@ -4,13 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <title>Connexion</title>
-    <link rel="stylesheet" href="../../static/forum/style.css"/>
+    <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
 </head>
 
 <body>
     <header>
         <h1>Bienvenue sur la page de connexion</h1>
-        <a class="lienIndex" href="{% url 'accueil' %}" >   Acueil</a>
+        <nav id="menu">
+                <a href="{% url 'accueil' %}"><span>ACCUEIL</span></a>
+                <a href="">ACTUALITÉS</a>
+                <a href="{% url 'post' %}">POSTS</a>
+        </nav>
     </header>
 <div id="connexion">
     <p class="subtitle">Connectez-vous à votre compte</p>

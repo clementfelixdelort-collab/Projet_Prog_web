@@ -24,11 +24,11 @@ footer{
     position: fixed;
 }
 
-#menu{
+menu{
     height:50px;
     margin:auto;
     text-align:center;
-    font-weight:bold;
+    
     margin-top:20px;
 }
 
@@ -37,6 +37,7 @@ footer{
     width:22%;
     line-height:50px;
     color:white;
+    font-weight:bold;
     text-decoration: none;
 }
 
@@ -56,17 +57,8 @@ p{
 
 span{
     color: rgb(85, 235, 40);
+}
 
-}
-#connexion{
-    margin: auto;
-    align-items: center;
-    color: white;
-    width: 50%;
-    line-height: 50px;
-    height: 100%;
-    border: 5px solid black;
-}
 header .lienIndex{
     text-align: left;
     color: green;
