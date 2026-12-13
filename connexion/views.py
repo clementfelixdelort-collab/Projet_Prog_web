@@ -95,7 +95,31 @@ def post_creation(request):
 def post_content(request, post_id):
     post = get_object_or_404(Post, id=post_id)
 
-    return render(request, 'connexion/post_content.html', {'post': post})
+    if request.method == "POST":
+        if not request.user.is_authenticated:
+            return redirect('connexion')
+    
+        contenu = request.POST.get('commentaire')
+
+        if contenu:
+            profil, created = User.objects.get_or_create(
+                compte=request.user,
+                defaults={
+                    'pseudo': request.user.username,
+                    'email': request.user.email
+                }
+            )
+
+            Commentary.objects.create(
+                content = contenu,
+                user=profil,
+                post=post
+            )
+        return redirect('post_content', post_id=post.id)
+
+    commentaires = post.commentaries.select_related('user').order_by('id')
+
+    return render(request, 'connexion/post_content.html', {'post': post, 'commentaires': commentaires})
 
 
 def admin_bdd(request):
