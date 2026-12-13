@@ -1,9 +1,17 @@
 from django.contrib import admin
-from django.contrib.auth.admin import UserAdmin
-from .models import Login, User, Post, Commentary
+from .models import User, Post, Commentary
 
 # Register your models here.
-admin.site.register(Login, UserAdmin)
-admin.site.register(User)
-admin.site.register(Post)
-admin.site.register(Commentary)
+@admin.register(User)
+class UserAdmin(admin.ModelAdmin):
+    list_display = ('id', 'pseudo', 'email', 'compte')
+
+
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_display = ('id', 'title', 'user', 'publication_date')
+
+
+@admin.register(Commentary)
+class CommentaryAdmin(admin.ModelAdmin):
+    list_display = ('id', 'content', 'user', 'post')

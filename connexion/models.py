@@ -1,19 +1,19 @@
 import uuid
 from django.db import models
-from django.contrib.auth.models import AbstractUser
-
-class Login(AbstractUser):
-
-    email = models.EmailField(unique=True)
-
-    def __str__(self):
-        return self.username
+from django.contrib.auth.models import User as DjangoUser
 
 class User(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     pseudo = models.CharField(max_length=15)
     email = models.EmailField(unique=True)
-    password = models.CharField(max_length=128)
+
+    compte = models.OneToOneField(
+        DjangoUser,
+        on_delete=models.CASCADE,
+        related_name="profile",
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.pseudo

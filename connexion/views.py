@@ -4,53 +4,71 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import User as DjangoUser
+from .models import User
 
 def accueil(request):
     return render(request, "connexion/index.html")
 
+
 def post(request):
     return render(request, "connexion/post.html")
-
-def connexion(request):
-    if request.method == "POST":
-        username = request.POST.get("username")
-        password = request.POST.get("password")
-        # Vérification des identifiants
-        utilisateur = authenticate(request,username=username,password=password)
-        if utilisateur is not None:
-            login(request, utilisateur)
-            messages.success(request,"Connexion réussie !")
-            return redirect("accueil")
-        else:
-            messages.error(request,"Identifiant ou mot de passe incorrect.")
-    return render(request, "connexion/connexion.html")
 
 
 def inscription(request):
     if request.method == "POST":
-        username = request.POST.get("username")
-        password = request.POST.get("password")
+        pseudo = request.POST.get("username")
         email = request.POST.get("email")
-        ConfirmPassword = request.POST.get("ConfirmPassword")
-        User = get_user_model()
-        existeuser = User.objects.filter(username=username).exists()
-        existemail = User.objects.filter(email=email).exists()
-        if existeuser:
-            messages.error(request,"Ce nom est déja utilisé")
-        elif existemail:
-            messages.error(request,"Cette adresse est déjà utilisée")
-        elif (ConfirmPassword!=password):
-            messages.error(request,"Les mots de passes ne sont pas identiques")
-        else:
-            User.objects.create_user(
-                username=username,
-                password=password,
-                email=email,
-            )
-            messages.success(request,"Inscription réussie")
-            return redirect("accueil")
+        password = request.POST.get("password")
+
+        compte = DjangoUser.objects.create_user(
+            username=pseudo,
+            email=email,
+            password=password
+        )
+
+        User.objects.create(
+            compte=compte,
+            pseudo=pseudo,
+            email=email,
+        )
+
+        login(request, compte)
+
+        messages.success(request,"Inscription réussie")
+        return redirect("accueil")
+
     return render(request, "connexion/inscription.html")
+
+
+def connexion(request):
+    if request.method == "POST":
+
+        pseudo = request.POST.get("username")
+        password = request.POST.get("password")
+
+        #On vérifie les identifiants
+        compte = authenticate(
+            request,
+            username=pseudo,
+            password=password,
+        )
+
+        if compte is not None:
+            login(request, compte)
+            messages.success(request,"Connexion réussie !")
+            return redirect("accueil")
+        else:
+            messages.error(request,"Identifiant ou mot de passe incorrect.")
+
+    return render(request, "connexion/connexion.html")
+
+
+def deconnexion(request):
+    logout(request)
+    return redirect("accueil")
     
+
 
 def admin_bdd(request):
     User = get_user_model()
@@ -65,8 +83,3 @@ def admin_bdd(request):
 @login_required(login_url='/connexion/')
 def forum(request):
     return render(request,"connexion/forum.html")
-
-
-def deconnexion(request):
-    logout(request)
-    return redirect("connexion")
