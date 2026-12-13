@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Log in</title>
+    <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
+</head>
+<body>
+    <form class="parentLangue" method="POST" action="{% url 'accueil' %}">
+        {% csrf_token %}
+        <label for="langue">Language:</label>
+        <select name="langue" id="langue">
+            <option value="fr" {% if langue == "fr" %}selected{% endif %}>French</option>
+            <option value="en" {% if langue == "en" %}selected{% endif %}>English</option>
+            <option value="de" {% if langue == "de" %}selected{% endif %}>German</option>
+        </select>
+        <button type="submit">Apply</button>
+    </form>
+    <header>
+        <h1>OUR WEBSITE</h1>
+        <button class="theme" onclick="changerTheme()">Change theme</button>
+        <a class="linkLogo" href="{% url 'accueil' %}">
+            <img class="logo" height="100%" width="100px" src="{% static 'connexion/image/logo.png' %}" alt="Logo">
+        </a>
+        <nav id="menu">
+            <a href="{% url 'post' %}">POSTS</a>
+        </nav>
+        <script src="{% static 'connexion/js/test.js' %}"></script>
+    </header>
+    <section>
+        <div id="connexion" class="form">
+            {% if messages %}
+                {% for message in messages %}<p class="error">{{ message }}</p>{% endfor %}
+            {% endif %}
+            <form method="POST" action="{% url 'connexion' %}">
+                <h2>Log in</h2>
+                {% csrf_token %}
+                <p class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Your username" required>
+                </p>
+                <p class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Your password" required>
+                </p>
+                <p><button type="submit">Log in</button></p>
+                <a id="noCompte" href="{% url 'inscription' %}">No account yet? Sign up now.</a>
+            </form>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign up</title>
+    <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
+</head>
+<body>
+    <form class="parentLangue" method="POST" action="{% url 'accueil' %}">
+        {% csrf_token %}
+        <label for="langue">Language:</label>
+        <select name="langue" id="langue">
+            <option value="fr" {% if langue == "fr" %}selected{% endif %}>French</option>
+            <option value="en" {% if langue == "en" %}selected{% endif %}>English</option>
+            <option value="de" {% if langue == "de" %}selected{% endif %}>German</option>
+        </select>
+        <button type="submit">Apply</button>
+    </form>
+    <header>
+        <h1>Create an account</h1>
+        <button class="theme" onclick="changerTheme()">Change theme</button>
+        <nav id="menu">
+            <a class="linkLogo" href="{% url 'accueil' %}">
+                <img class="logo" height="100%" width="100px" src="{% static 'connexion/image/logo.png' %}" alt="Logo">
+            </a>
+            <a href="{% url 'post' %}">POSTS</a>
+        </nav>
+        <script src="{% static 'connexion/js/test.js' %}"></script>
+    </header>
+    <section>
+        <div id="inscription" class="form">
+            <form method="POST" action="{% url 'inscription' %}">
+                <h2>Sign up</h2>
+                {% csrf_token %}
+                <p class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Your username" required>
+                </p>
+                <p class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Your email address" required>
+                </p>
+                <p class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Your password" required>
+                </p>
+                <p class="form-group">
+                    <label for="ConfirmPassword">Confirm password</label>
+                    <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="Confirm your password" required>
+                </p>
+                {% if messages %}
+                    {% for message in messages %}<p class="error">{{ message }}</p>{% endfor %}
+                {% endif %}
+                <p><button type="submit">Create account</button></p>
+                <a href="{% url 'connexion' %}">Already have an account? Log in.</a>
+            </form>
+        </div>
+    </section>
+</body>
+</html>
