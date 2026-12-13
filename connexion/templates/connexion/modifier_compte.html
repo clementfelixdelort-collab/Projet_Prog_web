@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modification du profile</title>
+</head>
+<body>
+    <div class="container" style="background-color: azure;">
+      <center style="margin: 10%;">
+        <!-- Formulaire pour configurer le profil -->
+        <h1><b>Modification de votre profil.</b></h1><br>
+        <form method="post" enctype="multipart/form-data">
+            {% comment %} {% csrf_token %}
+            {{ form.as_p }} {% endcomment %}
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </form>
+        </center>
+    </div>
+</body>
+</html>

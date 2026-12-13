@@ -73,8 +73,9 @@ def deconnexion(request):
 
 
 from .models import User
-from .perso import UserForm
+from .models import UserForm
 from django.contrib.auth.decorators import login_required
+
 
 @login_required(login_url = 'connexion')
 def profil(request):
@@ -86,4 +87,4 @@ def profil(request):
             return redirect('profil')
         else:
             form = UserForm(instance=compte)
-    return render(request, 'perso.htlm', {'compte':compte, {'form'}:form, 'created':created})
+    return render(request, 'profile.htlm', {'compte':compte, 'form':form, 'created':created})

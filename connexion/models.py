@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.conf import settings
+from django import forms
 import uuid
 
 class Login(AbstractUser):
@@ -18,3 +19,16 @@ class User(models.Model):
 
     def __str__(self):
         return f'Compte de {self.user.username}'
+
+class UserForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['photo', 'desc']
+        widgets = {
+            'desc': forms.Textarea(
+                attrs={
+                    'rows': 5,
+                    'cols': 40,
+                }
+            ),
+        }

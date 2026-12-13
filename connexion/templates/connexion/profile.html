@@ -1,0 +1,143 @@
+ {% load static %}
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    
+    <title>Page de profile</title>
+</head>
+<body>
+<style>
+        body{
+    background:#eee;
+    }
+
+    .card{
+        border:none;
+
+        position:relative;
+        overflow:hidden;
+        border-radius:8px;
+        cursor:pointer;
+    }
+
+    .card:before{
+        
+        content:"";
+        position:absolute;
+        left:0;
+        top:0;
+        width:4px;
+        height:100%;
+        background-color:#E1BEE7;
+        transform:scaleY(1);
+        transition:all 0.5s;
+        transform-origin: bottom
+    }
+
+    .card:after{
+        
+        content:"";
+        position:absolute;
+        left:0;
+        top:0;
+        width:4px;
+        height:100%;
+        background-color:#8E24AA;
+        transform:scaleY(0);
+        transition:all 0.5s;
+        transform-origin: bottom
+    }
+
+    .card:hover::after{
+        transform:scaleY(1);
+    }
+
+
+    .fonts{
+        font-size:11px;
+    }
+
+    .social-list{
+        display:flex;
+        list-style:none;
+        justify-content:center;
+        padding:0;
+    }
+
+    .social-list li{
+        padding:10px;
+        color:#8E24AA;
+        font-size:19px;
+    }
+
+
+    .buttons button:nth-child(1){
+        border:1px solid #8E24AA !important;
+        color:#8E24AA;
+        height:40px;
+    }
+
+    .buttons button:nth-child(1):hover{
+        border:1px solid #8E24AA !important;
+        color:#fff;
+        height:40px;
+        background-color:#8E24AA;
+    }
+
+    .buttons button:nth-child(2){
+        border:1px solid #8E24AA !important;
+        background-color:#8E24AA;
+        color:#fff;
+            height:40px;
+    }
+</style>
+
+{% if compte.desc%}
+    <div class="container mt-5">
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-7">
+                <div class="card p-3 py-4">
+                    <!-- Affichage du profil si configuré -->
+                    <div class="text-center">           
+                    <!-- affiche une image par defaut  -->
+                    <img src="{% static 'img/img-01.jpg' %}" width="100" class="rounded-circle" alt="Photo de profile par defaut">  
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{{% url 'index.html' % }}">
+                        <span class="bg-secondary p-1 px-4 rounded text-white">Dev</span>
+                      </a>
+                        <h5 class="mt-2 mb-0">Profil de {{request.user.username}}</h5>
+                        <div class="px-4 mt-1">
+                            <p class="fonts">{{compte.desc}}</p>
+                        </div>
+                        <div class="buttons">
+                            <a href="#">
+                                <button class="btn btn-outline-primary px-4">Modifier</button>
+                            </a>
+                        </div> 
+                    </div>   
+                </div>
+            </div>   
+            {% else %}
+        <center style="margin: 10%; background-color: azure;">
+        <!-- Formulaire pour configurer le profil -->
+        <h1><b>Veuillez configurer votre profil.</b></h1><br>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </form>
+        </center>
+        </div>
+    </div>    
+    {% endif %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+</body>
+</html>
+
