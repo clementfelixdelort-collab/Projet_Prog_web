@@ -72,20 +72,19 @@ def deconnexion(request):
     return redirect("connexion")
 
 
-from .models import User
-from .models import UserForm
+from .models import Profile
+from .models import ProfileForm
 from django.contrib.auth.decorators import login_required
 
 
 @login_required(login_url = 'connexion')
 def profile(request):
-    compte = User.objects.get(user=request.user)
-    created = User.objects.create(user=request.user)
+    compte, created = Profile.objects.get_or_create(user=request.user)
     if request.method == 'POST':
-        form = UserForm(request.POST, request.FILES, instance=compte)
+        form = ProfileForm(request.POST, request.FILES, instance=compte)
         if form.is_valid():
             form.save()
             return redirect('profile')
         else:
-            form = UserForm(instance=compte)
+            form = ProfileForm(instance=compte)
     return render(request, 'profile.html', {'compte':compte, 'form':form, 'created':created})

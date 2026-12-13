@@ -11,7 +11,7 @@ class Login(AbstractUser):
     def __str__(self):
         return self.username
 
-class User(models.Model):
+class Profile(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='user')
     photo = models.ImageField(upload_to='media', null=True, blank=True)
@@ -20,9 +20,9 @@ class User(models.Model):
     def __str__(self):
         return f'Compte de {self.user.username}'
 
-class UserForm(forms.ModelForm):
+class ProfileForm(forms.ModelForm):
     class Meta:
-        model = User
+        model = Profile
         fields = ['photo', 'desc']
         widgets = {
             'desc': forms.Textarea(
