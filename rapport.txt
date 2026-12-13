@@ -39,4 +39,4 @@ Fonctionnalité:
 		- Si l'utilisateur est connecté, il a la possibilité de créer un post.
 		- En cliquant sur le titre d'un post, il est possible d'accéder à son contenu et d'y participer en publiant des commentaires (uniquement pour les utilisateurs connectés).
 	Backend (Sylvain) :
-		- Réglage de pas mal de soucis sur Django pour que la majorité des première fonctionnalité fonctionne encore
+		- Réglage de pas mal de soucis sur Django pour que la majorité des premières fonctionnalités fonctionne encore
