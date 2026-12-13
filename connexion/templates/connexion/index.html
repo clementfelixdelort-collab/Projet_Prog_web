@@ -11,10 +11,10 @@
         <header>
             <h1>BIENVENUE SUR NOTRE SITE !</h1>
             <nav id="menu">
-                <a href="index.html"><span>ACCUEIL</span></a>
+                <a href="{% url 'accueil' %}"><span>ACCUEIL</span></a>
                 <a href="">ACTUALITÉS</a>
-                <a href="forum.html">POSTS</a>
-                <a href="connexion.html" id="connexion">CONNEXION</a>
+                <a href="{% url 'post' %}">POSTS</a>
+                <a href="{% url 'connexion' %}" id="connexion">CONNEXION</a>
             </nav>
             {% if user.is_authenticated %}
                 <nav>

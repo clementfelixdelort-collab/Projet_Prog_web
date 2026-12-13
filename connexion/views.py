@@ -8,6 +8,12 @@ from django.contrib.auth import get_user_model
 def accueil(request):
     return render(request, "connexion/index.html")
 
+def post(request):
+    return render(request, "connexion/post.html")
+
+def connexion(request):
+    return render(request, "connexion/connexion.html")
+
 def connexion(request):
     if request.method == "POST":
         username = request.POST.get("username")
