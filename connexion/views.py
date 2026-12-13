@@ -79,8 +79,8 @@ from django.contrib.auth.decorators import login_required
 
 @login_required(login_url = 'connexion')
 def profil(request):
-    compte = User.objects.get(user = request.user)
-    created = User.objects.create(user = request.user)
+    compte = User.objects.get(user=request.user)
+    created = User.objects.create(user=request.user)
     if request.method == 'POST':
         form = UserForm(request.POST, request.FILES, instance=compte)
         if form.is_valid():
