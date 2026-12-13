@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User management</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f4f4f4; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 15px; border: 1px solid #ddd; text-align: left; }
+        th { background: #222; color: white; }
+    </style>
+</head>
+<body>
+    <form class="parentLangue" method="POST" action="{% url 'accueil' %}">
+        {% csrf_token %}
+        <label for="langue">Language:</label>
+        <select name="langue" id="langue">
+            <option value="fr" {% if langue == "fr" %}selected{% endif %}>French</option>
+            <option value="en" {% if langue == "en" %}selected{% endif %}>English</option>
+            <option value="de" {% if langue == "de" %}selected{% endif %}>German</option>
+        </select>
+        <button type="submit">Apply</button>
+    </form>
+    <h2>User management</h2>
+    <p>Number of users: {{ nombre_utilisateurs }}</p>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Username</th><th>Email</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            {% for utilisateur in utilisateurs %}
+            <tr>
+                <td>{{ utilisateur.id }}</td>
+                <td>{{ utilisateur.username }}</td>
+                <td>{{ utilisateur.email }}</td>
+                <td>{% if utilisateur.is_staff %}Administrator{% else %}User{% endif %}</td>
+                <td>
+                    {% if utilisateur != request.user %}
+                    <form method="POST" action="{% url 'deleteUser' utilisateur.id %}">
+                        {% csrf_token %}
+                        <button type="submit" onclick="return confirm('Delete this user?')">Delete</button>
+                    </form>
+                    {% else %}Current account{% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No users.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

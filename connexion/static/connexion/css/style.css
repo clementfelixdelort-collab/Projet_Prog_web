@@ -8,10 +8,43 @@ body{
     background-color: rgb(75, 75, 75);
     color: white;
 }
-
+body.white {
+    background-color: rgb(180 180 180);
+    color: rgb(75, 75, 75);
+}
+.theme{
+    position: fixed;
+    right: 35px;       
+    top: 115px;
+}
+.logo {
+    width: 100px;
+    height:100%;
+    display: block;
+}
+.linkLogo{
+    height: 100%;
+    display: block;
+}
+#langue{
+    width: 120px;
+    height: 30px;
+    font-size: 13px;
+    padding: 3px;
+}
+.parentLangue{
+    position: absolute;
+    top: 0px;
+    right: 20px;
+    width: 100px;
+}
 header{
     background-color: rgb(45, 45, 45);
     text-align: center;
+}
+header.white{
+    background-color: rgb(210 210 210);
+    color:black;
 }
 
 footer{
@@ -22,6 +55,10 @@ footer{
     bottom: 0;
     text-align: center;
     position: fixed;
+}
+footer.white{
+    background-color: rgb(210 210 210);
+    color: black;
 }
 
 menu{
@@ -34,11 +71,14 @@ menu{
 
 #menu a{
     display:inline-block;
-    width:22%;
+    width:19%;
     line-height:50px;
     color:white;
     font-weight:bold;
     text-decoration: none;
+}
+#menu.white a{
+    color: rgb(10 10 10);
 }
 
 #menu a:hover{
@@ -46,6 +86,9 @@ menu{
     background-color: rgb(60, 60, 60);
 }
 
+#noCompte.white {
+    color: rgb(10 10 10);
+}
 section div{
     display: inline-block;
     vertical-align: top;
@@ -87,13 +130,6 @@ form a:hover{
     color: rgb(85, 235, 40);
 }
 
-
-
-header .lienIndex{
-    text-align: left;
-    color: green;
-    height: 250px;
-}
 .error{
     color: red;
 }
@@ -108,4 +144,7 @@ header .lienIndex{
 }
 .status{
     color: red;
+}
+.logged{
+    text-align: left;
 }

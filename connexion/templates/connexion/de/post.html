@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Beiträge</title>
+</head>
+<body>
+    <form class="parentLangue" method="POST" action="{% url 'accueil' %}">
+        {% csrf_token %}
+        <label for="langue">Sprache:</label>
+        <select name="langue" id="langue">
+            <option value="fr" {% if langue == "fr" %}selected{% endif %}>Französisch</option>
+            <option value="en" {% if langue == "en" %}selected{% endif %}>Englisch</option>
+            <option value="de" {% if langue == "de" %}selected{% endif %}>Deutsch</option>
+        </select>
+        <button type="submit">Übernehmen</button>
+    </form>
+    <h1>Beiträge</h1>
+    <p>Die Beitragsseite wurde noch nicht implementiert.</p>
+    <a href="{% url 'accueil' %}">Startseite</a>
+</body>
+</html>

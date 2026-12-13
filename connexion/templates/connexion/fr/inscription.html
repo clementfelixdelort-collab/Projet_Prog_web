@@ -1,19 +1,33 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
         <title>Inscription</title>
         <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
     </head>
     <body>
+        <form class="parentLangue" method="POST" action="{% url 'accueil' %}">
+            {% csrf_token %}
+            <label for="langue">Langue :</label>
+            <select name="langue" id="langue">
+                <option value="fr" {% if langue == "fr" %}selected{% endif %}>Français</option>
+                <option value="en" {% if langue == "en" %}selected{% endif %}>English</option>
+                <option value="de" {% if langue == "de" %}selected{% endif %}>Deutsch</option>
+            </select>
+            <button type="submit">Valider</button>
+        </form>
         <header>
             <h1>Page d'inscription</h1>
+            <button class="theme" onclick="changerTheme()">
+                Changer le thème
+            </button>
             <nav id="menu">
-                    <a href="{% url 'accueil' %}"><span>ACCUEIL</span></a>
+                    <a class="linkLogo" href="{% url 'accueil' %}"><img class="logo" height="100%" width="100px" src="{% static 'connexion/image/logo.png' %}" alt="Logo"></a>
                     <a href="">ACTUALITÉS</a>
                     <a href="{% url 'post' %}">POSTS</a>
             </nav>
+            <script src="{% static 'connexion/js/test.js' %}"></script>
         </header>
         <section>
             <div id="inscription" class="form">
@@ -44,6 +58,7 @@
                     <p>
                         <button type="submit">S'inscrire</button>
                     </p>
+                    <a href="{% url 'connexion' %}">Déja un compte? Connectez vous.</a>
                 </form>
             </div>
         </section>
