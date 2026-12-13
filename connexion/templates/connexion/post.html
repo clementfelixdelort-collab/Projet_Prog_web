@@ -24,23 +24,24 @@
             <a href="{% url 'post_creation' %}">
                 <button>+</button>
             </a>
-            {% for post in posts %}
-            <article>
-                <h2>{{ post.title }}</h2>
-                <p>
-                    Créé par : {{ post.user.pseudo }}
-                </p>
-                <p>
-                    {{ post.content|truncatewords:30 }}
-                </p>
-                {% if post.image %}
-                <img src="{{ post.image.url }}" alt="Image du post" width="300">
-                {% endif %}
-                <hr>
-            </article>
-            {% empty %}
-            <p>Aucun post n'a été publié pour le moment.</p>
-            {% endfor %}
+            <div id="post_container">
+                    {% for post in posts %}
+                    <div class="post">
+                        <h2>{{ post.title }}</h2>
+                        <p>
+                            Créé par : {{ post.user.pseudo }}
+                        </p>
+                        <p>
+                            {{ post.content|truncatewords:30 }}
+                        </p>
+                        {% if post.image %}
+                        <img src="{{ post.image.url }}" alt="Image du post" width="300">
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <p>Aucun post n'a été publié pour le moment.</p>
+                    {% endfor %}
+            </div>
         </section>
         <footer>Crée par Sylvain Bissler, Clément Felix-Delort et Elisa Sadouki-Frécon</footer>
     </body>
