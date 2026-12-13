@@ -1,3 +1,13 @@
+Intruduction:
+	C'est un forum en ligne ou les utilisateurs peuvent discuter de sujet varrier
+	Developper par FELIX-DELORT Clément, BISLER sylvain et Elisa (je vous laisse corriger/completer)
+	Titre:forum groupe CSE
+	lien github:
+	lien du site:
+	objectif:
+		que tout le monde puisse creer un compte
+		que les utilisateur puisse discuter de sujet de leurs choix (dans la légalité bien sûr)
+		que les admin puisse suprimer des post pour moderer le forum et eviter les debordement
 Fonctionnalité:
 	conexion/inscription
 		Clement
