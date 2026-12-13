@@ -1,6 +1,6 @@
 Intruduction:
 	C'est un forum en ligne ou les utilisateurs peuvent discuter de sujet varrier
-	Developper par FELIX-DELORT Clément, BISLER sylvain et Elisa (je vous laisse corriger/completer)
+	Developper par FELIX-DELORT Clément, BISLER sylvain et Elisa SADOUKI-FRECON
 	Titre:forum groupe CSE
 	lien github:
 	lien du site:
@@ -24,4 +24,14 @@ Fonctionnalité:
 		Clement
 		lien fonctionement seulement si l'user est connecter et est un admin, va checher les informations dans la base de donnée
 		probleme: verifier que l'user est bien un admin, car ces informations ne doivent pas être accessible à tous
+
+	Profil : 
+		Créer son profil, photo, description, modification
+		Problème : Classe et table, (resolut : manage.py, migrate) classe déjà existante... pouvoir modifier son profil
+		Elisa
+	Début Forum (pas aboutie) : 
+		Créer une discussion, commentaire autour d'un poste, ...
+		Problèmes : droit admin pour supprimer/créer, commentaire, pouvoir répondre a un commentaire, récupérer un post...
+		(Fonctionne pas, Sylvain a recommencé)
+		Elisa
 		
