@@ -1,10 +1,10 @@
 Intruduction:
 	C'est un forum en ligne ou les utilisateurs peuvent discuter de sujet varrier
-	Developper par FELIX-DELORT Clément, BISLER sylvain et Elisa SADOUKI-FRECON
-	Titre:forum groupe CSE
-	lien github:
-	lien du site:
-	objectif:
+	Developper par FELIX-DELORT Clément, BISSLER sylvain et Elisa SADOUKI-FRECON
+	Titre : forum groupe CSE
+	lien github : 
+	lien du site : 
+	objectif : 
 		que tout le monde puisse creer un compte
 		que les utilisateur puisse discuter de sujet de leurs choix (dans la légalité bien sûr)
 		que les admin puisse suprimer des post pour moderer le forum et eviter les debordement
@@ -34,4 +34,9 @@ Fonctionnalité:
 		Problèmes : droit admin pour supprimer/créer, commentaire, pouvoir répondre a un commentaire, récupérer un post...
 		(Fonctionne pas, Sylvain a recommencé)
 		Elisa
-		
+	Mise en place des posts (Sylvain) :
+		- Il est possible de consulter les différents posts qui ont été créés.
+		- Si l'utilisateur est connecté, il a la possibilité de créer un post.
+		- En cliquant sur le titre d'un post, il est possible d'accéder à son contenu et d'y participer en publiant des commentaires (uniquement pour les utilisateurs connectés).
+	Backend (Sylvain) :
+		- Réglage de pas mal de soucis sur Django pour que la majorité des première fonctionnalité fonctionne encore
