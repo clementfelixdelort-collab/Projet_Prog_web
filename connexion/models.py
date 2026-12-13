@@ -10,7 +10,7 @@ class User(models.Model):
     compte = models.OneToOneField(
         DjangoUser,
         on_delete=models.CASCADE,
-        related_name="profile",
+        related_name="profil",
         null=True,
         blank=True
     )
@@ -23,7 +23,12 @@ class Post(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="posts", null=True, blank=True)
     title = models.CharField(max_length=200)
     content = models.TextField()
-    publication_date = models.DateTimeField('date published')
+    publication_date = models.DateTimeField('date published', auto_now_add=True)
+    image = models.ImageField(
+        upload_to='posts/',
+        blank=True,
+        null=True,
+    )
 
     def __str__(self):
         return self.title

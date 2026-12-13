@@ -10,15 +10,19 @@
         <header>
             <h1>NOM DU SITE</h1>
             <nav id="menu">
-                <a href="index.html">ACCUEIL</a>
+                <a href="{% url 'accueil' %}">ACCUEIL</a>
                 <a href="">ACTUALITÉS</a>
-                <a href="forum.html">POSTS</a>
-                <a href="connexion.html" id="connexion">CONNEXION</a>
-            </nav>
+                <a href="{% url 'post' %}"><span>POSTS</span></a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'deconnexion' %}">DÉCONNEXION</a>
+                {% else %}
+                <a href="{% url 'connexion' %}" id="connexion">CONNEXION</a>
+                {% endif %}
         </header>
         <section>
             <div id="forum_creation">
-                <form>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
                     <h2>Création d'un post</h2>
                     <p>
                         <input type="text" name="titre_post" id="titre" placeholder="Titre" required/>
@@ -28,7 +32,7 @@
                     </p>
                     <p>
                         <label for="images">Ajouter une image : </label>
-                        <input type="file" accept="image/png, image/jpeg"/>
+                        <input type="file" name="image" accept="image/png, image/jpeg"/>
                         <br/>
                         <input type="submit" value="Poster" name="envoi"/>
                         <input type="reset" value="réinitialiser le post"/>

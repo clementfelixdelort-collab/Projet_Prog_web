@@ -5,19 +5,17 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import User as DjangoUser
-from .models import User
+from django.utils import timezone
+from .models import User, Post, Commentary
 
 def accueil(request):
     return render(request, "connexion/index.html")
 
 
 def post(request):
-    return render(request, "connexion/post.html")
+    posts = Post.objects.select_related('user').order_by('-publication_date')
+    return render(request, "connexion/post.html", {'posts': posts})
 
-
-@login_required(login_url='connexion')
-def post_creation(request):
-    return render(request, "connexion/post_creation.html")
 
 
 def inscription(request):
@@ -73,6 +71,27 @@ def deconnexion(request):
     logout(request)
     return redirect("accueil")
     
+
+@login_required(login_url='connexion')
+def post_creation(request):
+    if request.method == "POST":
+        titre = request.POST.get("titre_post")
+        message = request.POST.get("message_post")
+        image = request.FILES.get("image")
+
+        profil = request.user.profil
+
+        Post.objects.create(
+            user=profil,
+            title=titre,
+            content=message,
+            publication_date=timezone.now(),
+            image=image,
+        )
+    
+        return redirect("post")
+
+    return render(request, "connexion/post_creation.html")
 
 
 def admin_bdd(request):
