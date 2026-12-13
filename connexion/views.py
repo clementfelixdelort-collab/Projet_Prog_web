@@ -85,6 +85,6 @@ def profile(request):
         if form.is_valid():
             form.save()
             return redirect('profile')
-        else:
-            form = ProfileForm(instance=compte)
-    return render(request, 'profile.html', {'compte':compte, 'form':form, 'created':created})
+    else:
+        form = ProfileForm(instance=compte)
+    return render(request, 'connexion/profile.html', {'compte':compte, 'form':form, 'created':created})
