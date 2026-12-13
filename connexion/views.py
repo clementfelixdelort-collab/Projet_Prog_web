@@ -14,8 +14,11 @@ def accueil(request):
 def post(request):
     return render(request, "connexion/post.html")
 
+
+@login_required(login_url='connexion')
 def post_creation(request):
     return render(request, "connexion/post_creation.html")
+
 
 def inscription(request):
     if request.method == "POST":
@@ -81,7 +84,3 @@ def admin_bdd(request):
         'utilisateurs': utilisateurs,
         'nombre_utilisateurs': nombre_utilisateurs
     })
-
-@login_required(login_url='/connexion/')
-def forum(request):
-    return render(request,"connexion/forum.html")
