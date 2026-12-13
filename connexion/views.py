@@ -76,7 +76,7 @@ from .models import User
 from .perso import UserForm
 from django.contrib.auth.decorators import login_required
 
-@login_required(connexion_url = 'connexion')
+@login_required(login_url = 'connexion')
 def profil(request):
     compte, created = User.objects.get_or_create(user = request.user)
     if request.method == 'POST':
