@@ -96,9 +96,10 @@ form a:hover{
 .post{
     margin: auto;
     padding: 20px;
-    height: 250px;
+    height: auto;
     width: 40%;
-    border: 1px solid white;
+    background-color: rgb(60, 60, 60);
+    border: 5px solid white;
     border-radius: 15px;
 }
 
