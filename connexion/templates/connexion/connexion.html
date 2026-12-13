@@ -1,14 +1,18 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Connexion</title>
+    <link rel="stylesheet" href="../../static/forum/style.css"/>
 </head>
 
 <body>
-<div class="login-container">
-    <h2>Bienvenue</h2>
+    <header>
+        <h1>Bienvenue sur la page de connexion</h1>
+        <a class="lienIndex" href="{% url 'accueil' %}" >   Acueil</a>
+    </header>
+<div id="connexion">
     <p class="subtitle">Connectez-vous à votre compte</p>
     {% if messages %}
         {% for message in messages %}
@@ -41,6 +45,7 @@
 
         <button type="submit">Se connecter</button>
     </form>
+    <a href="{% url 'inscription' %}">Pas encore de compte? Inscriver vous maintenant</a>
 
 </div>
 

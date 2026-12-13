@@ -1,11 +1,11 @@
 {% load static %}
-
 <!doctype html>
 <html lang="fr">
     <head>
         <meta charset="utf-8"/>
         <title>Forum</title>
-        <link rel="stylesheet" href="{% static 'connexion/css/style.css' %}"/>
+        <link rel="stylesheet" href="../../static/forum/style.css"/>
+
     </head>
     <body>
         <header>
@@ -16,10 +16,26 @@
                 <a href="forum.html">POSTS</a>
                 <a href="connexion.html" id="connexion">CONNEXION</a>
             </nav>
+            {% if user.is_authenticated %}
+                <nav>
+                    <a href="{% url 'deconnexion' %}">DECONNEXION</a>
+                </nav>
+            {% endif %}
         </header>
         <section>
-            
+            <a href="{% url 'forum' %}">visiter le forum</a>    
         </section>
+        {% if user.is_authenticated %}
+            <form method="POST" action="{% url 'deconnexion' %}">
+                {% csrf_token %}
+                <button type="submit">Déconnexion</button>
+            </form>
+        {% endif %}
+        {% if user.is_authenticated %}
+            <p>Connecté en tant que {{ user.username }}</p>
+        {% else %}
+            <p>Vous n'êtes pas connecté.</p>
+        {% endif %}
         <footer>
             <p>Crée par Sylvain Bissler, Clément Felix-Delort et Elisa Sadouki-Frécon</p>
         </footer>

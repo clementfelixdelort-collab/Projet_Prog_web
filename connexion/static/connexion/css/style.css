@@ -8,9 +8,6 @@ body{
     background-color: rgb(75, 75, 75);
     color: white;
 }
-header{
-    background-color: rgb(45, 45, 45);
-}
 
 footer{
     background-color: rgb(45, 45, 45);
@@ -23,6 +20,9 @@ footer{
 }
 
 header{
+    background-color: rgb(45, 45, 45);
+}
+header h1{
     text-align: center;
 }
 
@@ -59,4 +59,34 @@ p{
 
 span{
     color: rgb(84, 233, 39);
+
+}
+#connexion{
+    margin: auto;
+    align-items: center;
+    color: white;
+    width: 50%;
+    line-height: 50px;
+    height: 100%;
+    border: 5px solid black;
+}
+header .lienIndex{
+    text-align: left;
+    color: green;
+    height: 250px;
+}
+.error{
+    color: red;
+}
+.formulaire{
+    margin: auto;
+    align-items: center;
+    color: white;
+    width: 50%;
+    line-height: 50px;
+    height: 100%;
+    border: 5px solid black;
+}
+.status{
+    color: red;
 }

@@ -1,6 +1,9 @@
 from django.db import models
+from django.contrib.auth.models import AbstractUser
 
-class Login(models.Model):
-    username = models.CharField(max_length=100)
+class Login(AbstractUser):
+
     email = models.EmailField(unique=True)
-    password = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.username

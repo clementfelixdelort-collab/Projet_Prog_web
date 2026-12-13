@@ -99,7 +99,11 @@ AUTH_PASSWORD_VALIDATORS = [
         "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
+AUTH_USER_MODEL = 'connexion.Login'
 
+LOGIN_URL = '/connexion/'
+LOGIN_REDIRECT_URL = '/accueil/'
+LOGOUT_REDIRECT_URL = '/connexion/'
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
@@ -117,6 +121,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = "static/"
+
+LOGIN_URL = "/connexion/"
 
 
 # Email

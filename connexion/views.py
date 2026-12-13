@@ -3,8 +3,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from .models import Login
-from django.apps import apps
+from django.contrib.auth import get_user_model
 
 def accueil(request):
     return render(request, "connexion/index.html")
@@ -23,22 +22,29 @@ def connexion(request):
             messages.error(request,"Identifiant ou mot de passe incorrect.")
     return render(request, "connexion/connexion.html")
 
+
 def inscription(request):
     if request.method == "POST":
         username = request.POST.get("username")
         password = request.POST.get("password")
         email = request.POST.get("email")
         ConfirmPassword = request.POST.get("ConfirmPassword")
-        existemail = Login.objects.filter(email=email).exists()
-        existeuser = Login.objects.filter(username=username).exists()
-        if existemail:
-            print("Cette adresse est déja utilisé")
-        elif existeuser:
-            print("Ce nom est déja utilisé")
+        User = get_user_model()
+        existeuser = User.objects.filter(username=username).exists()
+        existemail = User.objects.filter(email=email).exists()
+        if existeuser:
+            messages.error(request,"Ce nom est déja utilisé")
+        elif existemail:
+            messages.error(request,"Cette adresse est déjà utilisée")
         elif (ConfirmPassword!=password):
-            print("Les mots de passes ne sont pas identiques")
+            messages.error(request,"Les mots de passes ne sont pas identiques")
         else:
-            print("Connexion réussi")
+            User.objects.create_user(
+                username=username,
+                password=password,
+                email=email,
+            )
+            messages.success(request,"Inscription réussie")
             return redirect("accueil")
     return render(request, "connexion/inscription.html")
     
@@ -46,9 +52,17 @@ def inscription(request):
 def admin_bdd(request):
     User = get_user_model()
     utilisateurs = User.objects.all()
-    return render(request, 'connexion/admin_bdd.html', {'utilisateurs': utilisateurs})
+    nombre_utilisateurs = utilisateurs.count()
 
-@login_required
+    return render(request, 'connexion/admin_bdd.html', {
+        'utilisateurs': utilisateurs,
+        'nombre_utilisateurs': nombre_utilisateurs
+    })
+
+@login_required(login_url='/connexion/')
+def forum(request):
+    return render(request,"connexion/forum.html")
+
 
 def deconnexion(request):
     logout(request)
