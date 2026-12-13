@@ -8,5 +8,5 @@ urlpatterns = [
     path('inscription/', views.inscription, name='inscription'),
     path('deconnexion/', views.deconnexion, name='deconnexion'),
     path('admin_bdd/', views.admin_bdd, name='admin_bdd'),
-    path('perso/', views.profil, name='profil'),
+    path('profile/', views.profil, name='profile'),
 ]
